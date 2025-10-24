@@ -1,0 +1,84 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreatePostInput {
+  content: String!
+  title: String!
+}
+
+input CreateProductInput {
+  description: String
+  price: Float!
+  stock: Int! = 0
+  title: String!
+}
+
+input CreateUserDto {
+  email: String!
+  name: String!
+  phone: String
+}
+
+type Mutation {
+  createPost(authorId: ID!, createPostInput: CreatePostInput!): Posts!
+  createProduct(createProductInput: CreateProductInput!): Product!
+  createUser(createUser: CreateUserDto!): User!
+  removePost(id: Int!): Float!
+  removeProduct(id: Int!): Product!
+  removeUser(id: ID!): ID!
+  updatePost(id: ID!, updatePostInput: UpdatePostInput!): Posts!
+  updateProduct(id: ID!, updateProductInput: UpdateProductInput!): Product!
+  updateUser(id: ID!, updateUser: UpdateUserDto!): User!
+}
+
+type Posts {
+  author: User!
+  content: String!
+  id: ID!
+  title: String!
+}
+
+type Product {
+  description: String
+  id: ID!
+  price: Float!
+  stock: Int!
+  title: String!
+}
+
+type Query {
+  findAllUsers: [User!]!
+  findAllUsersFilter(limit: Int, page: Int, search: String, sort: Boolean): [User!]!
+  findOneUser(id: ID!): User!
+  post(id: Int!): Posts!
+  posts: [Posts!]!
+  product(id: Int!): Product!
+  products: [Product!]!
+}
+
+input UpdatePostInput {
+  content: String
+  title: String
+}
+
+input UpdateProductInput {
+  description: String
+  price: Float
+  stock: Int = 0
+  title: String
+}
+
+input UpdateUserDto {
+  email: String
+  name: String
+  phone: String
+}
+
+type User {
+  email: String!
+  id: ID!
+  name: String!
+  phone: String
+  posts: [Posts!]!
+}
